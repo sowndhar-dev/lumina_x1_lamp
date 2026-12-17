@@ -1,0 +1,113 @@
+{
+  "commands": [
+    {"command": "parameters.add", "params": {"expression": "150 mm", "name": "base_w"}},
+    {"command": "parameters.add", "params": {"expression": "100 mm", "name": "base_d"}},
+    {"command": "parameters.add", "params": {"expression": "16 mm", "name": "base_t"}},
+    {"command": "parameters.add", "params": {"expression": "150 mm", "name": "arm1_len"}},
+    {"command": "parameters.add", "params": {"expression": "135 mm", "name": "arm2_len"}},
+    {"command": "parameters.add", "params": {"expression": "20 deg", "name": "arm1_tilt", "unit": "deg"}},
+    {"command": "parameters.add", "params": {"expression": "32 deg", "name": "arm2_elev", "unit": "deg"}},
+    {"command": "parameters.add", "params": {"expression": "15 deg", "name": "head_tilt", "unit": "deg"}},
+
+    {"command": "sketch.create", "params": {"name": "BaseOutlineSketch", "plane": "XY"}},
+    {"command": "sketch.draw.dimensioned", "params": {"command": "sketch.rectangle.center", "dimensions": {"height": "base_d", "width": "base_w"}, "params": {"center": [0, 0], "corner": [75, 50]}}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body_name": "Base", "distance": "base_t", "name": "BasePlate", "operation": "new"}},
+    {"command": "solid.fillet", "params": {"body": "Base", "edges": [[75, 50, 8], [-75, 50, 8], [75, -50, 8], [-75, -50, 8]], "name": "BaseCornerFillet", "radius": 12}},
+    {"command": "solid.chamfer", "params": {"body": "Base", "distance": 1.8, "edges": [[0, -50, 16]], "name": "BaseTopChamfer", "tangent_chain": true}},
+
+    {"command": "sketch.create", "params": {"name": "BaseTraySketch", "offset": "base_t", "plane": "XY"}},
+    {"command": "sketch.rectangle.rounded", "params": {"p0": [-50, -40], "p1": [50, -8], "radius": 8}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body": "Base", "direction": "negative", "distance": 4, "name": "BaseTrayPocket", "operation": "cut", "targets": ["Base"]}},
+
+    {"command": "sketch.create", "params": {"name": "BaseHoleSketch", "offset": "base_t", "plane": "XY"}},
+    {"command": "sketch.point", "params": {"point": [60, 36]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.hole", "params": {"cb_depth": 4.2, "cb_diameter": 8, "diameter": 4.5, "name": "BaseCornerHole", "sketch": "BaseHoleSketch", "type": "counterbore"}},
+    {"command": "solid.pattern.rectangular", "params": {"count1": 2, "count2": 2, "dir1": [-1, 0, 0], "dir2": [0, -1, 0], "features": ["BaseCornerHole"], "name": "BaseCornerHoles", "spacing1": 120, "spacing2": 72}},
+
+    {"command": "sketch.create", "params": {"name": "ClevisLugSketch", "plane": "YZ"}},
+    {"command": "sketch.line", "params": {"closed": false, "points": [[4, 16], [4, 28]]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [18, 28], "clockwise": true, "end": [32, 28], "start": [4, 28]}},
+    {"command": "sketch.line", "params": {"closed": false, "points": [[32, 28], [32, 16], [4, 16]]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"direction": "symmetric", "distance": 36, "name": "BaseClevisLug", "operation": "join", "targets": ["Base"]}},
+
+    {"command": "sketch.create", "params": {"name": "ClevisSlotSketch", "offset": 16, "plane": "XY"}},
+    {"command": "sketch.rectangle.center", "params": {"center": [0, 18], "corner": [7.4, 36]}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 28, "name": "BaseClevisSlot", "operation": "cut", "targets": ["Base"]}},
+
+    {"command": "sketch.create", "params": {"name": "ClevisBoreSketch", "offset": -20, "plane": "YZ"}},
+    {"command": "sketch.circle.center", "params": {"center": [18, 28], "radius": 3.1}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"distance": 40, "name": "BaseClevisBore", "operation": "cut", "targets": ["Base"]}},
+
+    {"command": "sketch.create", "params": {"name": "LowerArmSketch", "plane": {"origin": [0, 18, 28], "x_dir": [0, 0.34202014, 0.93969262], "y_dir": [0, -0.93969262, 0.34202014]}}},
+    {"command": "sketch.slot.center_to_center", "params": {"p0": [0, 0], "p1": ["arm1_len", 0], "width": 24}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 3.1}},
+    {"command": "sketch.circle.center", "params": {"center": ["arm1_len", 0], "radius": 3.1}},
+    {"command": "sketch.slot.center_to_center", "params": {"p0": [24, 0], "p1": [66, 0], "width": 10}},
+    {"command": "sketch.slot.center_to_center", "params": {"p0": [84, 0], "p1": [126, 0], "width": 10}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body_name": "LowerArm", "direction": "symmetric", "distance": 14, "name": "LowerArmBody", "operation": "new", "profiles": [{"point": [15, 8]}]}},
+
+    {"command": "sketch.create", "params": {"name": "UpperArmSketch", "plane": {"origin": [0, "18 + arm1_len*sin(arm1_tilt)", "28 + arm1_len*cos(arm1_tilt)"], "x_dir": [0, -0.8480481, 0.52991926], "y_dir": [0, -0.52991926, -0.8480481]}}},
+    {"command": "sketch.slot.center_to_center", "params": {"p0": [0, 0], "p1": ["arm2_len", 0], "width": 20}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 3.1}},
+    {"command": "sketch.circle.center", "params": {"center": ["arm2_len", 0], "radius": 3.1}},
+    {"command": "sketch.slot.center_to_center", "params": {"p0": [22, 0], "p1": [113, 0], "width": 8}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body_name": "UpperArm_R", "distance": 6, "name": "UpperArmBodyR", "operation": "new", "profiles": [{"point": [12, 7]}], "start_offset": 7.4}},
+    {"command": "solid.mirror", "params": {"bodies": ["UpperArm_R"], "name": "UpperArmMirror", "plane": "YZ"}},
+    {"command": "body.rename", "params": {"body": "UpperArm_R (2)", "name": "UpperArm_L"}},
+
+    {"command": "sketch.create", "params": {"name": "HeadUpperSketch", "plane": {"origin": [0, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev) - 42*cos(head_tilt) - 12*sin(head_tilt)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev) + 42*sin(head_tilt) - 12*cos(head_tilt)"], "x_dir": [1, 0, 0], "y_dir": [0, 0.96592583, -0.25881905]}}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 38}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body_name": "LampHead", "direction": "negative", "distance": 15, "name": "HeadUpperBody", "operation": "new"}},
+
+    {"command": "sketch.create", "params": {"name": "HeadSkirtSketch", "offset": -15, "plane": {"origin": [0, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev) - 42*cos(head_tilt) - 12*sin(head_tilt)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev) + 42*sin(head_tilt) - 12*cos(head_tilt)"], "x_dir": [1, 0, 0], "y_dir": [0, 0.96592583, -0.25881905]}}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 38}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 33}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"direction": "negative", "distance": 4, "name": "HeadSkirtBody", "operation": "join", "profiles": [{"point": [35, 0]}], "targets": ["LampHead"]}},
+
+    {"command": "sketch.create", "params": {"name": "HeadNeckSketch", "plane": {"origin": [0, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev) - 42*cos(head_tilt) - 12*sin(head_tilt)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev) + 42*sin(head_tilt) - 12*cos(head_tilt)"], "x_dir": [0, 0.96592583, -0.25881905], "y_dir": [0, 0.25881905, 0.96592583]}}},
+    {"command": "sketch.line", "params": {"closed": false, "points": [[20, -14], [20, -2], [32, 12]]}},
+    {"command": "sketch.arc.center_point", "params": {"center": [42, 12], "clockwise": true, "end": [52, 12], "start": [32, 12]}},
+    {"command": "sketch.line", "params": {"closed": false, "points": [[52, 12], [36, -14], [20, -14]]}},
+    {"command": "sketch.circle.center", "params": {"center": [42, 12], "radius": 3.1}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"direction": "symmetric", "distance": 14, "name": "HeadNeckLug", "operation": "join", "profiles": [{"point": [30, -5]}], "targets": ["LampHead"]}},
+
+    {"command": "sketch.create", "params": {"name": "BrassRingSketch", "offset": -19, "plane": {"origin": [0, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev) - 42*cos(head_tilt) - 12*sin(head_tilt)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev) + 42*sin(head_tilt) - 12*cos(head_tilt)"], "x_dir": [1, 0, 0], "y_dir": [0, 0.96592583, -0.25881905]}}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 38}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 33.2}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body_name": "BrassRing", "direction": "negative", "distance": 3, "name": "BrassRingBody", "operation": "new", "profiles": [{"point": [35, 0]}]}},
+
+    {"command": "sketch.create", "params": {"name": "DiffuserSketch", "offset": -16, "plane": {"origin": [0, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev) - 42*cos(head_tilt) - 12*sin(head_tilt)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev) + 42*sin(head_tilt) - 12*cos(head_tilt)"], "x_dir": [1, 0, 0], "y_dir": [0, 0.96592583, -0.25881905]}}},
+    {"command": "sketch.circle.center", "params": {"center": [0, 0], "radius": 32.8}},
+    {"command": "sketch.finish", "params": {}},
+    {"command": "solid.extrude", "params": {"body_name": "Diffuser", "direction": "negative", "distance": 3.5, "name": "DiffuserBody", "operation": "new"}},
+
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [-20.5, 18, 28], "body_name": "Pin_Base", "diameter": 6, "height": 41, "name": "PinBaseShaft", "operation": "new"}},
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [-20.5, 18, 28], "diameter": 11, "height": 2.4, "name": "PinBaseCapL", "operation": "join", "targets": ["Pin_Base"]}},
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [18.1, 18, 28], "diameter": 11, "height": 2.4, "name": "PinBaseCapR", "operation": "join", "targets": ["Pin_Base"]}},
+
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [-15.5, "18 + arm1_len*sin(arm1_tilt)", "28 + arm1_len*cos(arm1_tilt)"], "body_name": "Pin_Elbow", "diameter": 6, "height": 31, "name": "PinElbowShaft", "operation": "new"}},
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [-15.5, "18 + arm1_len*sin(arm1_tilt)", "28 + arm1_len*cos(arm1_tilt)"], "diameter": 10, "height": 2, "name": "PinElbowCapL", "operation": "join", "targets": ["Pin_Elbow"]}},
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [13.5, "18 + arm1_len*sin(arm1_tilt)", "28 + arm1_len*cos(arm1_tilt)"], "diameter": 10, "height": 2, "name": "PinElbowCapR", "operation": "join", "targets": ["Pin_Elbow"]}},
+
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [-15.5, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev)"], "body_name": "Pin_Head", "diameter": 6, "height": 31, "name": "PinHeadShaft", "operation": "new"}},
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [-15.5, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev)"], "diameter": 10, "height": 2, "name": "PinHeadCapL", "operation": "join", "targets": ["Pin_Head"]}},
+    {"command": "solid.cylinder", "params": {"axis": [1, 0, 0], "base": [13.5, "18 + arm1_len*sin(arm1_tilt) - arm2_len*cos(arm2_elev)", "28 + arm1_len*cos(arm1_tilt) + arm2_len*sin(arm2_elev)"], "diameter": 10, "height": 2, "name": "PinHeadCapR", "operation": "join", "targets": ["Pin_Head"]}},
+
+    {"command": "appearance.assign", "params": {"bodies": ["Base", "LampHead"], "color": "#2b3038", "pbr": {"dielectric_ior": 1.5, "metallic": 0.85, "roughness": 0.35}}},
+    {"command": "appearance.assign", "params": {"bodies": ["LowerArm", "UpperArm_R", "UpperArm_L"], "color": "#c8ced6", "pbr": {"dielectric_ior": 1.5, "metallic": 0.92, "roughness": 0.25}}},
+    {"command": "appearance.assign", "params": {"bodies": ["BrassRing", "Pin_Base", "Pin_Elbow", "Pin_Head"], "color": "#d4a84f", "pbr": {"dielectric_ior": 1.5, "metallic": 0.95, "roughness": 0.22}}},
+    {"command": "appearance.assign", "params": {"bodies": ["Diffuser"], "color": "#fff0cc", "opacity": 0.92}}
+  ]
+}
