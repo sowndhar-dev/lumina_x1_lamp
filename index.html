@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina X1 — 3D Lamp Configurator</title>
+  <meta name="description" content="Interactive 3D configurator for the Lumina X1 architectural desk lamp. Control power, brightness, color temperature, and studio lighting in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-theme="dark">
+  <main class="viewport" aria-label="Lumina X1 3D Configurator">
+    <canvas id="lamp-canvas"></canvas>
+
+    <!-- Minimal Corner Header -->
+    <header class="hud-header">
+      <div class="brand">
+        <span class="brand-name">LUMINA X1</span>
+        <span class="brand-status" id="lamp-status">ON · 85% · 3200K</span>
+      </div>
+      <div class="camera-bar" role="toolbar" aria-label="Camera views">
+        <button type="button" class="icon-btn" id="cam-reset" title="Reset view">Reset</button>
+        <button type="button" class="icon-btn" id="cam-front" title="Front view">Front</button>
+        <button type="button" class="icon-btn" id="cam-side" title="Side view">Side</button>
+        <button type="button" class="icon-btn" id="cam-top" title="Top view">Top</button>
+        <button type="button" class="icon-btn" id="toggle-rotate" aria-pressed="false" title="Toggle auto-rotate">Auto</button>
+      </div>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader-spinner"></div>
+      <span id="loader-text">Loading Lumina X1…</span>
+    </div>
+
+    <!-- Floating Control Dock -->
+    <section class="control-dock" aria-label="Lamp controls">
+      <!-- Power -->
+      <div class="control-group power-group">
+        <button type="button" id="power-btn" class="power-btn is-on" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+            <line x1="12" y1="2" x2="12" y2="12" />
+          </svg>
+          <span id="power-label">Power On</span>
+        </button>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Brightness -->
+      <div class="control-group slider-group">
+        <div class="label-row">
+          <label for="brightness-slider">Brightness</label>
+          <span class="value-readout" id="brightness-value">85%</span>
+        </div>
+        <input type="range" id="brightness-slider" min="5" max="100" value="85" />
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Color Temperature -->
+      <div class="control-group slider-group">
+        <div class="label-row">
+          <label for="temp-slider">Color Temp</label>
+          <span class="value-readout" id="temp-value">3200K</span>
+        </div>
+        <input type="range" id="temp-slider" class="temp-slider" min="2700" max="6500" step="50" value="3200" />
+        <div class="preset-pills" role="group" aria-label="Color temperature presets">
+          <button type="button" class="pill-btn is-active" data-temp="2700">Warm</button>
+          <button type="button" class="pill-btn" data-temp="4000">Neutral</button>
+          <button type="button" class="pill-btn" data-temp="6500">Daylight</button>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Environment -->
+      <div class="control-group env-group">
+        <span class="group-label">Studio</span>
+        <div class="preset-pills" role="group" aria-label="Studio environment">
+          <button type="button" class="pill-btn is-active" data-env="dark">Dark</button>
+          <button type="button" class="pill-btn" data-env="warm">Warm</button>
+          <button type="button" class="pill-btn" data-env="light">Light</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
