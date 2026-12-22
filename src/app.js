@@ -120,7 +120,7 @@ function kelvinToColor(kelvin) {
 // Load Lumina X1 GLB
 const gltfLoader = new GLTFLoader();
 gltfLoader.load(
-  './lumina_x1.glb',
+  './assets/lumina_x1.glb',
   (gltf) => {
     const model = gltf.scene;
 
