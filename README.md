@@ -1,6 +1,14 @@
 # Lumina X1 — 3D Lamp Configurator
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://speedy-bismuth-gejjkuw.tmp.now)
+
+**[Open Live 3D Configurator →](https://speedy-bismuth-gejjkuw.tmp.now)**
+
+![Lumina X1 Hero Render](renders/lumina_x1_hero.png)
+
 An interactive, full-screen 3D web configurator for the **Lumina X1** architectural desk lamp.
+
+## Workflow
 
 - **CAD Modeling:** Designed in **SolidCraft**
 - **Studio Rendering & Export:** Rendered and exported to `.glb` in **Blender**
@@ -14,6 +22,12 @@ An interactive, full-screen 3D web configurator for the **Lumina X1** architectu
 - **Color Temperature:** Continuous 2700K–6500K slider plus quick **Warm**, **Neutral**, and **Daylight** presets.
 - **Studio Environments:** Switch between **Dark**, **Warm**, and **Light** studio backdrops.
 - **Camera Controls:** Orbit, zoom, **Reset / Front / Side / Top** presets, and **Auto** rotate.
+
+## Renders & Technical Drawings
+
+| Technical Drawing | SolidCraft WIP |
+| :---: | :---: |
+| ![Technical Drawing](renders/lumina_x1_drawing_dark.png) | ![SolidCraft WIP](renders/cadcraft_wip.png) |
 
 ## Project Structure
 
